@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO Audit Dashboard - Professional Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>SEO Auditor Pro</h2>
+                <div class="theme-toggle">
+                    <button id="themeToggle" class="btn-theme" aria-label="Toggle theme">🌙</button>
+                </div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                <li><a href="#technical" class="nav-link" data-section="technical">Technical Audit</a></li>
+                <li><a href="#performance" class="nav-link" data-section="performance">Performance</a></li>
+                <li><a href="#competitor" class="nav-link" data-section="competitor">Competitor Analysis</a></li>
+                <li><a href="#backlink" class="nav-link" data-section="backlink">Backlink Audit</a></li>
+                <li><a href="#local" class="nav-link" data-section="local">Local SEO</a></li>
+                <li><a href="#reports" class="nav-link" data-section="reports">Reports</a></li>
+                <li><a href="#settings" class="nav-link" data-section="settings">Settings</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <div class="audit-controls">
+                        <div class="url-input-group">
+                            <input type="text" id="websiteUrl" class="form-control" placeholder="Enter website URL..." value="example-website.com">
+                            <button id="runAuditBtn" class="btn btn--primary">
+                                <span id="auditBtnText">Run Audit</span>
+                                <div id="auditSpinner" class="spinner hidden"></div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="export-controls">
+                        <button id="exportFullReportBtn" class="btn btn--primary">
+                            📄 Export Full Report
+                        </button>
+                        <select id="exportFormat" class="form-control">
+                            <option value="a4">A4 Format</option>
+                            <option value="letter">Letter Format</option>
+                            <option value="legal">Legal Format</option>
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="section-actions">
+                    <button class="btn btn--outline export-section-btn" data-section="dashboard">
+                        📊 Export Dashboard PDF
+                    </button>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon seo-score"></div>
+                        <div class="metric-content">
+                            <h3>SEO Score</h3>
+                            <div class="metric-value" id="seoScore">78<span>/100</span></div>
+                            <div class="metric-change positive">+5 from last audit</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon traffic"></div>
+                        <div class="metric-content">
+                            <h3>Organic Traffic</h3>
+                            <div class="metric-value" id="organicTraffic">15,420</div>
+                            <div class="metric-change positive">+12% this month</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon keywords"></div>
+                        <div class="metric-content">
+                            <h3>Keywords Ranking</h3>
+                            <div class="metric-value" id="totalKeywords">1,247</div>
+                            <div class="metric-change positive">+23 new</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon authority"></div>
+                        <div class="metric-content">
+                            <h3>Domain Authority</h3>
+                            <div class="metric-value" id="domainAuthority">45</div>
+                            <div class="metric-change neutral">No change</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon backlinks"></div>
+                        <div class="metric-content">
+                            <h3>Total Backlinks</h3>
+                            <div class="metric-value" id="totalBacklinks">2,847</div>
+                            <div class="metric-change positive">+34 new</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon local-rank"></div>
+                        <div class="metric-content">
+                            <h3>Local Ranking</h3>
+                            <div class="metric-value" id="localRank">#12</div>
+                            <div class="metric-change positive">↑3 positions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Traffic Trends (6 Months)</h3>
+                        <div class="chart-wrapper" style="position: relative; height: 300px;">
+                            <canvas id="trafficTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3>SEO Score Progress</h3>
+                        <div class="chart-wrapper" style="position: relative; height: 300px;">
+                            <canvas id="seoScoreChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Competitive Position</h3>
+                        <div class="chart-wrapper" style="position: relative; height: 300px;">
+                            <canvas id="competitorChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Core Web Vitals</h3>
+                        <div class="chart-wrapper" style="position: relative; height: 300px;">
+                            <canvas id="webVitalsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Audit Section -->
+            <section id="technical-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Enhanced Technical SEO Audit</h2>
+                        <div class="audit-progress">
+                            <span id="auditProgress">Assessment: 42/50 checks passed</span>
+                        </div>
+                    </div>
+                    <div class="section-actions">
+                        <button class="btn btn--outline export-section-btn" data-section="technical">
+                            🔧 Export Technical Report
+                        </button>
+                        <div class="audit-filters">
+                            <select id="statusFilter" class="form-control">
+                                <option value="all">All Items</option>
+                                <option value="pass">Passed Only</option>
+                                <option value="fail">Failed Only</option>
+                                <option value="warning">Warnings Only</option>
+                            </select>
+                            <input type="text" id="searchAudit" class="form-control" placeholder="Search audit items...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audit-categories" id="auditCategories">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Performance Section -->
+            <section id="performance-section" class="content-section">
+                <div class="section-header">
+                    <h2>Performance Analytics</h2>
+                    <button class="btn btn--outline export-section-btn" data-section="performance">
+                        ⚡ Export Performance Report
+                    </button>
+                </div>
+                
+                <div class="vitals-grid">
+                    <div class="vital-card">
+                        <h3>Largest Contentful Paint</h3>
+                        <div class="vital-gauge">
+                            <div class="gauge-value lcp-good">2.1s</div>
+                            <div class="gauge-status good">Good</div>
+                            <div class="vital-benchmark">Benchmark: &lt; 2.5s</div>
+                        </div>
+                    </div>
+                    <div class="vital-card">
+                        <h3>First Input Delay</h3>
+                        <div class="vital-gauge">
+                            <div class="gauge-value fid-good">85ms</div>
+                            <div class="gauge-status good">Good</div>
+                            <div class="vital-benchmark">Benchmark: &lt; 100ms</div>
+                        </div>
+                    </div>
+                    <div class="vital-card">
+                        <h3>Cumulative Layout Shift</h3>
+                        <div class="vital-gauge">
+                            <div class="gauge-value cls-warning">0.08</div>
+                            <div class="gauge-status warning">Needs Improvement</div>
+                            <div class="vital-benchmark">Benchmark: &lt; 0.1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-charts">
+                    <div class="performance-card">
+                        <h3>Site Health Score</h3>
+                        <div class="health-score">
+                            <div class="score-circle">
+                                <span class="score-value">82</span>
+                            </div>
+                            <div class="score-details">
+                                <div class="score-item">
+                                    <span class="score-label">Performance</span>
+                                    <span class="score-bar">
+                                        <span class="score-fill" style="width: 78%"></span>
+                                    </span>
+                                    <span class="score-number">78</span>
+                                </div>
+                                <div class="score-item">
+                                    <span class="score-label">Accessibility</span>
+                                    <span class="score-bar">
+                                        <span class="score-fill" style="width: 92%"></span>
+                                    </span>
+                                    <span class="score-number">92</span>
+                                </div>
+                                <div class="score-item">
+                                    <span class="score-label">Best Practices</span>
+                                    <span class="score-bar">
+                                        <span class="score-fill" style="width: 85%"></span>
+                                    </span>
+                                    <span class="score-number">85</span>
+                                </div>
+                                <div class="score-item">
+                                    <span class="score-label">SEO</span>
+                                    <span class="score-bar">
+                                        <span class="score-fill" style="width: 88%"></span>
+                                    </span>
+                                    <span class="score-number">88</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Competitor Analysis Section -->
+            <section id="competitor-section" class="content-section">
+                <div class="section-header">
+                    <h2>Competitor Analysis</h2>
+                    <button class="btn btn--outline export-section-btn" data-section="competitor">
+                        🏆 Export Competitor Report
+                    </button>
+                </div>
+
+                <div class="competitor-overview">
+                    <div class="chart-container">
+                        <h3>Domain Authority Comparison</h3>
+                        <div class="chart-wrapper" style="position: relative; height: 300px;">
+                            <canvas id="domainAuthorityChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Organic Traffic Comparison</h3>
+                        <div class="chart-wrapper" style="position: relative; height: 300px;">
+                            <canvas id="organicTrafficChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="competitor-table-container">
+                    <h3>Competitive Analysis Overview</h3>
+                    <div class="table-wrapper">
+                        <table class="competitor-table">
+                            <thead>
+                                <tr>
+                                    <th>Website</th>
+                                    <th>Domain Authority</th>
+                                    <th>Organic Traffic</th>
+                                    <th>Keywords</th>
+                                    <th>Backlinks</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="competitorTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Backlink Audit Section -->
+            <section id="backlink-section" class="content-section">
+                <div class="section-header">
+                    <h2>Backlink Profile Analysis</h2>
+                    <button class="btn btn--outline export-section-btn" data-section="backlink">
+                        🔗 Export Backlink Report
+                    </button>
+                </div>
+
+                <div class="backlink-metrics">
+                    <div class="metric-card">
+                        <div class="metric-content">
+                            <h3>Total Backlinks</h3>
+                            <div class="metric-value">2,847</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-content">
+                            <h3>Referring Domains</h3>
+                            <div class="metric-value">234</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-content">
+                            <h3>Toxic Links</h3>
+                            <div class="metric-value warning">12</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="backlink-charts">
+                    <div class="chart-container">
+                        <h3>Link Quality Distribution</h3>
+                        <div class="chart-wrapper" style="position: relative; height: 300px;">
+                            <canvas id="linkQualityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="referring-domains">
+                    <h3>Top Referring Domains</h3>
+                    <div class="domains-table">
+                        <table class="backlink-table">
+                            <thead>
+                                <tr>
+                                    <th>Domain</th>
+                                    <th>Authority</th>
+                                    <th>Backlinks</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="referringDomainsTable">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Local SEO Section -->
+            <section id="local-section" class="content-section">
+                <div class="section-header">
+                    <h2>Local SEO Analysis</h2>
+                    <button class="btn btn--outline export-section-btn" data-section="local">
+                        📍 Export Local SEO Report
+                    </button>
+                </div>
+
+                <div class="local-metrics">
+                    <div class="metric-card">
+                        <div class="metric-content">
+                            <h3>Google My Business</h3>
+                            <div class="metric-value">
+                                <span class="status--success">Verified</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-content">
+                            <h3>Citations Found</h3>
+                            <div class="metric-value">45</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-content">
+                            <h3>Citation Consistency</h3>
+                            <div class="metric-value">78%</div>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-content">
+                            <h3>Average Rating</h3>
+                            <div class="metric-value">4.2⭐</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="local-rankings">
+                    <h3>Local Keyword Rankings</h3>
+                    <div class="rankings-table">
+                        <table class="local-table">
+                            <thead>
+                                <tr>
+                                    <th>Keyword</th>
+                                    <th>Position</th>
+                                    <th>Search Volume</th>
+                                    <th>Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody id="localRankingsTable">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports-section" class="content-section">
+                <div class="section-header">
+                    <h2>Reports & Recommendations</h2>
+                    <div class="reports-actions">
+                        <button id="generateCustomReportBtn" class="btn btn--primary">📋 Custom Report</button>
+                        <button id="scheduleReportBtn" class="btn btn--secondary">🕒 Schedule Reports</button>
+                    </div>
+                </div>
+
+                <div class="recommendations-section">
+                    <h3>Priority Action Items</h3>
+                    <div class="priority-filters">
+                        <button class="priority-filter active" data-priority="all">All</button>
+                        <button class="priority-filter" data-priority="High">High Priority</button>
+                        <button class="priority-filter" data-priority="Medium">Medium Priority</button>
+                        <button class="priority-filter" data-priority="Low">Low Priority</button>
+                    </div>
+                    <div id="recommendationsList" class="recommendations-list">
+                        <!-- Recommendations will be populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section">
+                <div class="section-header">
+                    <h2>White-label & Settings</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Branding Options</h3>
+                        <div class="form-group">
+                            <label class="form-label">Company Logo</label>
+                            <input type="file" class="form-control" accept="image/*" id="logoUpload">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Company Name</label>
+                            <input type="text" class="form-control" placeholder="Your Company Name" id="companyName">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Primary Color</label>
+                            <input type="color" class="form-control" value="#1FB8CD" id="primaryColor">
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Client Information</h3>
+                        <div class="form-group">
+                            <label class="form-label">Client Name</label>
+                            <input type="text" class="form-control" placeholder="Client Company" id="clientName">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Project Name</label>
+                            <input type="text" class="form-control" placeholder="SEO Project Name" id="projectName">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Report Frequency</label>
+                            <select class="form-control" id="reportFrequency">
+                                <option value="weekly">Weekly</option>
+                                <option value="biweekly">Bi-weekly</option>
+                                <option value="monthly">Monthly</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn btn--primary" id="saveSettings">Save Settings</button>
+                    <button class="btn btn--secondary" id="resetSettings">Reset to Default</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Processing audit data...</p>
+        </div>
+    </div>
+
+    <!-- PDF Generation Modal -->
+    <div id="pdfModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export PDF Report</h3>
+                <button class="modal-close" id="closePdfModal">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Generating your professional PDF report...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="pdfProgress" style="width: 0%"></div>
+                </div>
+                <div class="pdf-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="includeCharts" checked>
+                        Include Charts and Graphs
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="includeBranding" checked>
+                        Include Branding
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="includeRecommendations" checked>
+                        Include Recommendations
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
